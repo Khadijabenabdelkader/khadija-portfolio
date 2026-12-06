@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { skillGroups, spokenLanguages } from '../data/skills.js';
 import { useTilt } from '../hooks/useMotion.js';
+import { Cube, Pearl } from './Shapes3D.jsx';
 
 function SkillCard({ group, index, dimmed }) {
   const ref = useTilt(6);
@@ -14,7 +15,7 @@ function SkillCard({ group, index, dimmed }) {
     >
       <div className="skill-card-heading">
         <span className="skill-index">{group.number}</span>
-        {group.learning ? <span className="learning-pill"><span className="pulse-dot" /> Learning</span> : <span className="skill-card-symbol">✳</span>}
+        {group.learning ? <span className="learning-pill"><span className="pulse-dot" /> Learning</span> : <span className="skill-card-symbol" aria-hidden="true"><i /></span>}
       </div>
       <h3>{group.title}</h3>
       <p className="skill-description">{group.description}</p>
@@ -58,8 +59,8 @@ export default function Skills() {
         </div>
 
         <div className="toolkit-orbit">
-          <span className="toolkit-decoration decoration-one" aria-hidden="true">✳</span>
-          <span className="toolkit-decoration decoration-two" aria-hidden="true">✦</span>
+          <Pearl className="sk-pearl-a" size={24} depth={0.8} speed={0.15} />
+          <Cube className="sk-cube" size={40} depth={0.6} speed={0.1} />
           <div className="skills-grid">
             {skillGroups.map((group, i) => (
               <SkillCard key={group.id} group={group} index={i} dimmed={filter !== 'all' && filter !== group.id} />

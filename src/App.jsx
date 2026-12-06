@@ -6,8 +6,9 @@ import About from './components/About.jsx';
 import Education from './components/Education.jsx';
 import Projects from './components/Projects.jsx';
 import Skills from './components/Skills.jsx';
+import Certifications from './components/Certifications.jsx';
 import Contact, { BackToTop } from './components/Contact.jsx';
-import { useScrollReveal } from './hooks/useMotion.js';
+import { useScrollReveal, useParallax } from './hooks/useMotion.js';
 import './styles.css';
 
 const APPROACH = ['Curiosity first', 'Clean code always', 'Progress over perfection'];
@@ -16,7 +17,7 @@ function ApproachStrip() {
   // The list is duplicated so the marquee can loop seamlessly; the copy is hidden from screen readers.
   const row = (hidden) => (
     <div className="marquee-row" aria-hidden={hidden || undefined}>
-      {[...APPROACH, ...APPROACH].map((t, i) => <span key={i}>{t}.<span className="strip-flower">✳</span></span>)}
+      {[...APPROACH, ...APPROACH].map((t, i) => <span key={i}>{t}.<span className="strip-dot" aria-hidden="true" /></span>)}
     </div>
   );
   return (
@@ -29,6 +30,7 @@ function ApproachStrip() {
 
 function App() {
   useScrollReveal();
+  useParallax();
 
   return (
     <div className="site-shell">
@@ -41,6 +43,7 @@ function App() {
         <Education />
         <Projects />
         <Skills />
+        <Certifications />
         <Contact />
       </main>
       <footer className="footer">

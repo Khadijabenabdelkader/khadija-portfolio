@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Download, Globe2, Sparkles } from 'lucide-rea
 import { GithubIcon, LinkedinIcon } from './Icons.jsx';
 import { PROFILE } from '../data/profile.js';
 import { useTilt, prefersReducedMotion } from '../hooks/useMotion.js';
+import { Cube, Gyro, Pearl } from './Shapes3D.jsx';
 
 const ROLES = ['Teleinformatics engineering student', 'Software developer', 'Full-stack & AI enthusiast'];
 
@@ -57,7 +58,7 @@ export default function Hero() {
 
   return (
     <section className="hero section-wrap" id="home">
-      <div className="hero-ambient" aria-hidden="true"><span className="blob blob-a" /><span className="blob blob-b" /><span className="blob blob-c" /></div>
+      <div className="hero-ambient" aria-hidden="true" data-parallax="0.15"><span className="blob blob-a" /><span className="blob blob-b" /><span className="blob blob-c" /></div>
 
       <div className="hero-copy">
         
@@ -98,14 +99,17 @@ export default function Hero() {
           <div className="portrait-frame">
             <img src="/images/khadija.jpg" alt="Portrait of Khadija Ben Abdelkader" width="365" height="460" fetchpriority="high" />
           </div>
-          <div className="portrait-caption glass"><span className="caption-star">✳</span><div><strong>Curious by nature</strong><small>Building, learning, improving.</small></div></div>
+          <div className="portrait-caption glass"><span className="caption-orbit" aria-hidden="true"><i /></span><div><strong>Curious by nature</strong><small>Building, learning, improving.</small></div></div>
           <div className="floating-note glass"><Sparkles size={17} /><span>Always learning<br /><b>one project at a time</b></span></div>
           {CHIPS.map((chip) => (
             <span key={chip.label} className={`tech-chip glass ${chip.cls}`} aria-hidden="true">
               <i className={chip.icon} /> {chip.label}
             </span>
           ))}
-          <span className="decor decor-one" aria-hidden="true">✳</span><span className="decor decor-two" aria-hidden="true">✦</span>
+          <Cube className="hero-cube" size={52} depth={0.9} />
+          <Gyro className="hero-gyro" size={78} depth={0.5} />
+          <Pearl className="hero-pearl-a" size={22} depth={1} />
+          <Pearl className="hero-pearl-b" size={12} tone="sand" depth={0.6} />
         </div>
       </div>
 

@@ -1,5 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, PlayCircle, X, ExternalLink, Sparkles } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { ArrowRight, ArrowUpRight, PlayCircle, ExternalLink, Sparkles } from 'lucide-react';
+import Dialog, { useDialogTrigger } from './Dialog.jsx';
+import { Cube, Gyro, Pearl } from './Shapes3D.jsx';
 import { GithubIcon } from './Icons.jsx';
 import { projects } from '../data/projects.js';
 import { useTilt, hasFinePointer } from '../hooks/useMotion.js';
@@ -132,90 +134,66 @@ function ProjectCard({ project, onOpen, index }) {
 /* ---------- Details dialog ---------- */
 
 function ProjectModal({ project, onClose }) {
-  const closeRef = useRef(null);
-  const dialogRef = useRef(null);
-
-  useEffect(() => {
-    closeRef.current?.focus();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'Tab') {
-        // Keep keyboard focus inside the dialog.
-        const focusables = dialogRef.current.querySelectorAll('a[href], button');
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => { document.body.style.overflow = prevOverflow; window.removeEventListener('keydown', onKey); };
-  }, [onClose]);
-
   const Icon = project.icon;
   return (
-    <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className={`modal${project.featured ? ` accent-${project.accent}` : ''}`} role="dialog" aria-modal="true" aria-labelledby="modal-title" ref={dialogRef}>
-        <button className="modal-close" onClick={onClose} ref={closeRef} aria-label="Close details"><X size={20} /></button>
-        <div className="modal-media"><img src={project.image} alt={project.imageAlt} /></div>
-        <div className="modal-body">
-          <span className="featured-category">{project.number} / {project.category}</span>
-          <h3 id="modal-title"><Icon size={22} aria-hidden="true" /> {project.title}</h3>
-          <span className="project-subtitle">{project.subtitle}</span>
-          <p>{project.description}</p>
+    <Dialog labelledBy="modal-title" className={project.featured ? `accent-${project.accent}` : ''} onClose={onClose}>
+      <div className="modal-media"><img src={project.image} alt={project.imageAlt} /></div>
+      <div className="modal-body">
+        <span className="featured-category">{project.number} / {project.category}</span>
+        <h3 id="modal-title"><Icon size={22} aria-hidden="true" /> {project.title}</h3>
+        <span className="project-subtitle">{project.subtitle}</span>
+        <p>{project.description}</p>
 
-          {project.context && (
-            <dl className="modal-context">
-              {project.context.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-            </dl>
-          )}
+        {project.context && (
+          <dl className="modal-context">
+            {project.context.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        )}
 
-          {project.tools && (
-            <div className="modal-tools">
-              {project.tools.map(({ name, icon: ToolIcon, text }) => (
-                <div key={name} className="modal-tool"><span><ToolIcon size={17} /></span><div><strong>{name}</strong><p>{text}</p></div></div>
-              ))}
-            </div>
-          )}
-
-          <h4>Highlights</h4>
-          <ul className="modal-list">{project.details.map((d) => <li key={d}>{d}</li>)}</ul>
-
-          {project.criteria && (
-            <>
-              <h4>Scoring criteria</h4>
-              <ul className="tag-list soft">{project.criteria.map((c) => <li key={c}>{c}</li>)}</ul>
-            </>
-          )}
-
-          <h4>Technologies</h4>
-          <ul className="tag-list">{project.stack.map((t) => <li key={t}>{t}</li>)}</ul>
-
-          <div className="modal-actions">
-            {project.liveUrl && <a className="button button-dark" href={project.liveUrl} target="_blank" rel="noreferrer">Live demo <ExternalLink size={15} /></a>}
-            {project.videoUrl && <a className="button button-ghost" href={project.videoUrl} target="_blank" rel="noreferrer"><PlayCircle size={16} /> Watch demo</a>}
-            <a className="button button-ghost" href={project.repoUrl} target="_blank" rel="noreferrer"><GithubIcon size={16} /> GitHub repository</a>
+        {project.tools && (
+          <div className="modal-tools">
+            {project.tools.map(({ name, icon: ToolIcon, text }) => (
+              <div key={name} className="modal-tool"><span><ToolIcon size={17} /></span><div><strong>{name}</strong><p>{text}</p></div></div>
+            ))}
           </div>
+        )}
+
+        <h4>Highlights</h4>
+        <ul className="modal-list">{project.details.map((d) => <li key={d}>{d}</li>)}</ul>
+
+        {project.criteria && (
+          <>
+            <h4>Scoring criteria</h4>
+            <ul className="tag-list soft">{project.criteria.map((c) => <li key={c}>{c}</li>)}</ul>
+          </>
+        )}
+
+        <h4>Technologies</h4>
+        <ul className="tag-list">{project.stack.map((t) => <li key={t}>{t}</li>)}</ul>
+
+        <div className="modal-actions">
+          {project.liveUrl && <a className="button button-dark" href={project.liveUrl} target="_blank" rel="noreferrer">Live demo <ExternalLink size={15} /></a>}
+          {project.videoUrl && <a className="button button-ghost" href={project.videoUrl} target="_blank" rel="noreferrer"><PlayCircle size={16} /> Watch demo</a>}
+          <a className="button button-ghost" href={project.repoUrl} target="_blank" rel="noreferrer"><GithubIcon size={16} /> GitHub repository</a>
         </div>
       </div>
-    </div>
+    </Dialog>
   );
 }
 
 export default function Projects() {
   const [open, setOpen] = useState(null);
-  const triggerRef = useRef(null);
-
-  const openProject = useCallback((project, trigger) => { triggerRef.current = trigger; setOpen(project); }, []);
-  const close = useCallback(() => {
-    setOpen(null);
-    requestAnimationFrame(() => triggerRef.current?.focus());
-  }, []);
+  const { open: openProject, close } = useDialogTrigger(setOpen);
 
   return (
     <section className="projects-section section-pad" id="projects">
+      <div className="projects-depth" aria-hidden="true">
+        <span className="perspective-floor" />
+        <Cube className="pj-cube" size={64} depth={0.8} speed={0.12} />
+        <Gyro className="pj-gyro" size={96} depth={0.5} speed={0.08} />
+        <Pearl className="pj-pearl-a" size={26} depth={1} speed={0.2} />
+        <Pearl className="pj-pearl-b" size={14} tone="sand" depth={0.7} speed={0.15} />
+      </div>
       <div className="section-wrap">
         <div className="section-kicker" data-reveal>03 / SELECTED WORK</div>
         <div className="section-heading-row" data-reveal>

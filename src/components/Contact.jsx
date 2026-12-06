@@ -23,7 +23,7 @@ export default function Contact() {
   return (
     <section className="contact-section section-pad" id="contact">
       <div className="section-wrap contact-inner">
-        <div className="section-kicker" data-reveal>05 / YOUR TURN</div>
+        <div className="section-kicker" data-reveal>06 / YOUR TURN</div>
         <div className="contact-grid">
           <div data-reveal>
             <h2>Have a good idea?<br /><i>Let’s build it.</i></h2>
@@ -53,7 +53,7 @@ export default function Contact() {
             <span className="tilt-glare" aria-hidden="true" />
           </div>
         </div>
-        <div className="contact-bottom"><span>Made with care, curiosity & a little coffee. <span className="tiny-flower">✳</span></span><a href="#home">Back to top ↑</a></div>
+        <div className="contact-bottom"><span>Made with care, curiosity & a little coffee. <span className="tiny-dot" aria-hidden="true" /></span><a href="#home">Back to top ↑</a></div>
       </div>
     </section>
   );

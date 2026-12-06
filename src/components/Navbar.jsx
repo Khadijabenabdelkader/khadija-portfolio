@@ -3,7 +3,8 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/profile.js';
 import { useActiveSection, useScrollState } from '../hooks/useMotion.js';
 
-const SECTION_IDS = NAV_LINKS.map((l) => l.id);
+// 'home' is observed too, so no nav item stays highlighted once you are back on the hero.
+const SECTION_IDS = ['home', ...NAV_LINKS.map((l) => l.id)];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
