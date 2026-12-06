@@ -1,50 +1,41 @@
 # Khadija Ben Abdelkader — Portfolio
 
-Responsive React + Vite portfolio with a soft nude, beige, ivory, and black visual style.
+Responsive React + Vite portfolio with a soft nude, beige, ivory, and black visual style, subtle 3D depth, and scroll-driven animations. No animation libraries: motion is pure CSS plus a few small hooks.
 
 ## Run locally
 
 ```bash
 npm install
 npm run dev
+npm run build   # production build in dist/
 ```
 
-## CV files and portrait
+## Project structure
 
-- English CV: `public/cv/Resume_KhadijaBenAbdelkader.pdf`
-- French CV: `public/cv/CV_KhadijaBenAbdelkader.pdf`
+```
+src/
+├─ App.jsx               Entry point: composes the sections
+├─ styles.css            Design tokens (palette, fonts) and all styles
+├─ data/
+│  ├─ profile.js         Links, email, CV paths, navigation
+│  ├─ projects.js        All project cards (featured AI projects first)
+│  └─ skills.js          Skill categories and spoken languages
+├─ hooks/useMotion.js    Scroll reveal, active section, 3D tilt, count-up
+└─ components/           Navbar, Hero, About, Education, Projects, Skills, Contact
+```
+
+## Editing content
+
+- **Add a project:** add an entry to `src/data/projects.js`. Set `featured: true` to show it as a large showcase card. Optional fields: `liveUrl`, `videoUrl` (hover preview and "Watch demo"), `context`, `criteria`, `tools`.
+- **Add a skill:** add an item to a group in `src/data/skills.js`, using either a [devicon](https://devicon.dev) class (`devicon`) or a lucide icon (`Icon`).
+
+## Assets
+
+- CVs: `public/cv/Resume_KhadijaBenAbdelkader.pdf` (English), `public/cv/CV_KhadijaBenAbdelkader.pdf` (French)
 - Portrait: `public/images/khadija.jpg`
+- Project screenshots: `public/images/*.webp` (optimized; the original `.png` files are kept)
+- Demo videos: `public/videos/*.mp4`
 
-## Add the four project demo videos
+## Accessibility
 
-Open `src/App.jsx`. In the `projects` array, replace each empty `videoUrl: ''` with the direct URL for that project's video. A demo button will appear automatically when a URL is supplied.
-
-The repository links currently point to your GitHub profile because individual repository URLs were not supplied. Replace each project's `repoUrl` with its specific repository link when available.
-
-## Build for production
-
-```bash
-npm run build
-```
-
-## Project demo videos
-
-The project cards are configured to open these local files:
-
-- `public/videos/bricklogistics.mp4`
-- `public/videos/sac-consulting.mp4`
-- `public/videos/satp-website.mp4`
-- `public/videos/resin-ecommerce.mp4`
-
-Put your existing demo videos at these paths (or edit the matching `videoUrl` values in `src/App.jsx` to match the names already in your `public` directory). The source archive supplied for this update did not contain video files, so they are not embedded in this ZIP.
-
-## Project demo videos
-
-The project cards are configured to open these local files:
-
-- `public/videos/bricklogistics.mp4`
-- `public/videos/sac-consulting.mp4`
-- `public/videos/satp-website.mp4`
-- `public/videos/resin-ecommerce.mp4`
-
-Put your existing demo videos at these paths (or edit the matching `videoUrl` values in `src/App.jsx` to match the names already in your `public` directory). The source archive supplied for this update did not contain video files, so they are not embedded in this ZIP.
+Animations respect `prefers-reduced-motion`. The 3D tilt only runs on devices with a mouse. Content stays visible if JavaScript fails. The project details dialog is keyboard accessible (Escape to close, focus is trapped and then restored).
