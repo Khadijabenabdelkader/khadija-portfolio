@@ -35,12 +35,13 @@ function EducationCard({ item, index }) {
     <article className={`timeline-item ${item.status}`} data-reveal style={{ '--delay': `${index * 140}ms` }}>
       <div className="timeline-marker">{current ? <GraduationCap size={19} /> : <CheckCircle2 size={19} />}</div>
       <div className="timeline-card tilt" ref={ref}>
-        <div className="timeline-top">
+        <div className="timeline-aside">
+          <span className="timeline-school">{item.school}</span>
           <span className="timeline-date">{item.period}</span>
           <span className={`status-pill ${item.status}`}>{current && <span className="pulse-dot" />}{item.statusLabel}</span>
         </div>
-        <span className="timeline-school">{item.school}</span>
-        <h3>{item.degree} <i>— {item.field}</i></h3>
+        <div className="timeline-main">
+        <h3>{item.degree} <i>{item.field}</i></h3>
         <p className="institution">{item.schoolFull}</p>
         <p>{item.text}</p>
         {item.progress && (
@@ -50,6 +51,7 @@ function EducationCard({ item, index }) {
           </div>
         )}
         <span className="timeline-tag">{item.tag}</span>
+        </div>
         <span className="tilt-glare" aria-hidden="true" />
       </div>
     </article>

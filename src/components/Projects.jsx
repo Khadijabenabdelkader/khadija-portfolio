@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, PlayCircle, ExternalLink, Sparkles } from 'lucide-react';
+import { ArrowRight, PlayCircle, ExternalLink, Sparkles } from 'lucide-react';
 import Dialog, { useDialogTrigger } from './Dialog.jsx';
 import { Cube, Gyro, Pearl } from './Shapes3D.jsx';
 import { GithubIcon } from './Icons.jsx';
@@ -29,20 +29,6 @@ function FeaturedPreview({ project }) {
         </div>
       </div>
 
-      {/* Depth layer: real concepts from the project, not UI mock-ups. */}
-      {project.criteria && (
-        <div className="float-panel panel-criteria glass" aria-hidden="true">
-          <span className="float-panel-title">Reliability criteria</span>
-          {project.criteria.map((c, i) => <span key={c} className="criteria-row" style={{ '--i': i }}><i />{c}</span>)}
-        </div>
-      )}
-      {project.tools && (
-        <div className="float-panel panel-tools" aria-hidden="true">
-          {project.tools.map(({ name, icon: Icon }, i) => (
-            <span key={name} className="tool-chip glass" style={{ '--i': i }}><Icon size={14} />{name}</span>
-          ))}
-        </div>
-      )}
       <span className="tilt-glare" aria-hidden="true" />
     </div>
   );
@@ -52,7 +38,22 @@ function FeaturedProject({ project, onOpen, reverse }) {
   const Icon = project.icon;
   return (
     <article className={`featured-card accent-${project.accent}${reverse ? ' reverse' : ''}`} data-reveal>
-      <FeaturedPreview project={project} />
+      <div className="featured-visual">
+        <FeaturedPreview project={project} />
+        {/* Real concepts from the project, listed under the screenshot so they never cover it. */}
+        {project.criteria && (
+          <div className="featured-extras">
+            <span className="featured-extras-title">Reliability criteria</span>
+            <ul>{project.criteria.map((c) => <li key={c}><i aria-hidden="true" />{c}</li>)}</ul>
+          </div>
+        )}
+        {project.tools && (
+          <div className="featured-extras">
+            <span className="featured-extras-title">Four AI tools</span>
+            <ul>{project.tools.map(({ name, icon: ToolIcon }) => <li key={name}><ToolIcon size={14} aria-hidden="true" />{name}</li>)}</ul>
+          </div>
+        )}
+      </div>
       <div className="featured-info">
         <div className="featured-meta">
           <span className="project-num">{project.number}</span>
@@ -71,7 +72,7 @@ function FeaturedProject({ project, onOpen, reverse }) {
             Live demo <ExternalLink size={15} />
           </a>
           <a className="button button-ghost" href={project.repoUrl} target="_blank" rel="noreferrer">
-            <GithubIcon size={16} /> GitHub repository
+            <GithubIcon size={16} /> GitHub
           </a>
           <button className="project-more" onClick={(e) => onOpen(project, e.currentTarget)}>
             View details <ArrowRight size={15} />
@@ -102,13 +103,10 @@ function ProjectCard({ project, onOpen, index }) {
   };
 
   return (
-    <article className={`project-card tilt ${project.tone}`} ref={ref} data-reveal style={{ '--delay': `${(index % 2) * 110}ms` }}
+    <article className={`project-card tilt ${project.tone}`} ref={ref} data-reveal style={{ '--delay': `${(index % 3) * 110}ms` }}
       onPointerEnter={startPreview} onPointerLeave={stopPreview}>
-      <div className="project-card-top">
-        <span>{project.number} <span className="project-slash">/</span> {project.category}</span>
-        <span className="project-icon"><Icon size={19} /></span>
-      </div>
       <div className="project-media">
+        <span className="project-icon" aria-hidden="true"><Icon size={18} /></span>
         <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
         {videoOn && (
           <video ref={videoRef} src={project.videoUrl} muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
@@ -116,14 +114,17 @@ function ProjectCard({ project, onOpen, index }) {
         {project.videoUrl && <span className="media-hint" aria-hidden="true"><PlayCircle size={13} /> Hover to preview</span>}
       </div>
       <div className="project-info">
-        <span className="project-subtitle">{project.subtitle}</span>
+        <span className="project-meta"><span className="project-num">{project.number}</span> {project.category}</span>
         <h3>{project.title}</h3>
+        <span className="project-subtitle">{project.subtitle}</span>
         <p>{project.description}</p>
         <ul className="tag-list" aria-label="Technologies">{project.stack.map((t) => <li key={t}>{t}</li>)}</ul>
-        <button className="project-more" onClick={(e) => onOpen(project, e.currentTarget)}>View details <ArrowRight size={15} /></button>
         <div className="project-links">
-          <a href={project.repoUrl} target="_blank" rel="noreferrer"><GithubIcon size={15} /> GitHub repository <ArrowUpRight size={13} /></a>
-          {project.videoUrl && <a href={project.videoUrl} target="_blank" rel="noreferrer"><PlayCircle size={15} /> Watch demo <ArrowUpRight size={13} /></a>}
+          <button className="project-more" onClick={(e) => onOpen(project, e.currentTarget)}>View details <ArrowRight size={15} /></button>
+          <span className="project-icon-links">
+            <a href={project.repoUrl} target="_blank" rel="noreferrer" aria-label={`${project.title}: GitHub repository`} title="GitHub repository"><GithubIcon size={17} /></a>
+            {project.videoUrl && <a href={project.videoUrl} target="_blank" rel="noreferrer" aria-label={`${project.title}: watch demo`} title="Watch demo"><PlayCircle size={18} /></a>}
+          </span>
         </div>
       </div>
       <span className="tilt-glare" aria-hidden="true" />

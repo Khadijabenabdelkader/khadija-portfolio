@@ -70,7 +70,7 @@ export default function About() {
         <div className="about-body" data-reveal style={{ '--delay': '120ms' }}>
           <h2>Developer in progress,<br /><i>problem-solver at heart.</i></h2>
           <p className="large-copy">I’m a software developer and second-year engineering-cycle student in Teleinformatics at ISITCOM, with a Bachelor’s degree in Computer Science specialising in Software Engineering from ISIMM.</p>
-          <p>I enjoy building practical applications, understanding how the pieces fit together, and learning new technologies by using them to solve real problems. My work includes training-management platforms, e-commerce experiences, smart logistics, and AI-assisted developer tools.</p>
+          <p>I enjoy building practical applications, understanding how the pieces fit together, and learning new technologies by using them to solve real problems. My work includes training-management platforms, e-commerce experiences, and AI-assisted developer tools.</p>
           <p>I’m motivated by continuous learning, collaborative work, and opportunities to contribute to useful digital products. I’m especially interested in full-stack development, AI, and remote collaboration.</p>
 
           <div className="journey" aria-label="Academic journey">

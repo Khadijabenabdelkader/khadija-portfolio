@@ -61,7 +61,6 @@ export default function Hero() {
       <div className="hero-ambient" aria-hidden="true" data-parallax="0.15"><span className="blob blob-a" /><span className="blob blob-b" /><span className="blob blob-c" /></div>
 
       <div className="hero-copy">
-        
         <div className="eyebrow intro" style={{ '--d': 1 }}><span className="eyebrow-line" /> SOFTWARE ENGINEERING · FULL-STACK · AI</div>
         <h1 aria-label="Thoughtful code. Meaningful solutions.">
           {title.map(([word, cls], i) => (
@@ -109,7 +108,6 @@ export default function Hero() {
           <Cube className="hero-cube" size={52} depth={0.9} />
           <Gyro className="hero-gyro" size={78} depth={0.5} />
           <Pearl className="hero-pearl-a" size={22} depth={1} />
-          <Pearl className="hero-pearl-b" size={12} tone="sand" depth={0.6} />
         </div>
       </div>
 

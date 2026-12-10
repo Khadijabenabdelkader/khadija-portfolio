@@ -8,7 +8,7 @@ function SkillCard({ group, index, dimmed }) {
   return (
     <article
       ref={ref}
-      className={`skill-card tilt${group.wide ? ' wide' : ''}${dimmed ? ' is-dimmed' : ''}`}
+      className={`skill-card tilt${dimmed ? ' is-dimmed' : ''}`}
       data-reveal
       style={{ '--delay': `${(index % 3) * 90}ms` }}
       aria-hidden={dimmed || undefined}
@@ -23,7 +23,7 @@ function SkillCard({ group, index, dimmed }) {
         {group.items.map(({ name, devicon, Icon, color }, i) => (
           <li className="skill-logo-item" key={name} style={{ '--item-index': i }}>
             <span className="skill-logo-box">
-              {devicon ? <i className={`${devicon} skill-tech-icon`} style={color ? { color } : undefined} aria-hidden="true" /> : <Icon className="skill-lucide" size={26} aria-hidden="true" />}
+              {devicon ? <i className={`${devicon} skill-tech-icon`} style={color ? { color } : undefined} aria-hidden="true" /> : <Icon className="skill-lucide" size={18} aria-hidden="true" />}
             </span>
             <span>{name}</span>
           </li>
@@ -41,10 +41,9 @@ export default function Skills() {
   return (
     <section className="skills-section section-pad" id="skills">
       <div className="section-wrap">
-        <div className="section-kicker" data-reveal>04 / MY TOOLKIT <span className="toolkit-kicker-line" /></div>
+        <div className="section-kicker" data-reveal>04 / MY TOOLKIT</div>
         <div className="toolkit-heading" data-reveal>
           <div>
-            <span className="toolkit-overline">BUILT THROUGH PRACTICE</span>
             <h2>Tools I use to <i>make things.</i></h2>
           </div>
           <p>A growing collection of technologies I use to design, develop, experiment, and bring ideas to life.</p>

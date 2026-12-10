@@ -1,5 +1,5 @@
 import {
-  Layers3, GraduationCap, Monitor, ShoppingBag, ScanSearch, Sparkles,
+  GraduationCap, Monitor, ShoppingBag, ScanSearch, Sparkles,
   MessagesSquare, Bug, FileText, BrainCircuit,
 } from 'lucide-react';
 
@@ -77,22 +77,8 @@ export const projects = [
     repoUrl: `${GH}/interactive_devhelper`,
   },
   {
-    id: 'bricklogistics',
-    number: '03',
-    category: 'FULL-STACK WEB APPLICATION',
-    title: 'BrickLogistics',
-    subtitle: 'Smart truck management',
-    image: '/images/bricklogistics.webp',
-    imageAlt: 'BrickLogistics home page with a real-time truck activity dashboard.',
-    description: 'A logistics platform that coordinates trucks, factories, brick products, and orders with role-based access and live status updates.',
-    details: ['Workflows for truck drivers, factory administrators, and administrators', 'Factory products, prices, stock, and order management', 'JWT authentication and real-time communication'],
-    stack: ['Java', 'Spring Boot', 'React', 'MongoDB', 'Tailwind CSS'],
-    tone: 'sand', icon: Layers3,
-    repoUrl: `${GH}/BrickLogistics.git`, videoUrl: '/videos/bricklogistics.mp4',
-  },
-  {
     id: 'sac-consulting',
-    number: '04',
+    number: '03',
     category: 'GRADUATION PROJECT · 2025',
     title: 'SAC-Consulting',
     subtitle: 'Training management platform',
@@ -106,7 +92,7 @@ export const projects = [
   },
   {
     id: 'satp',
-    number: '05',
+    number: '04',
     category: 'WEB DEVELOPMENT · 2024',
     title: 'SATP Website',
     subtitle: 'Société Abid de Travaux Publics',
@@ -120,7 +106,7 @@ export const projects = [
   },
   {
     id: 'resin',
-    number: '06',
+    number: '05',
     category: 'E-COMMERCE · 2024',
     title: 'E-commerce Website for Resin Products',
     subtitle: 'MERN-stack online store',
